@@ -7,7 +7,7 @@ export interface TicketCategory {
 }
 
 export type Ticket = {
-    id: string;
+    id: number;
     title: string;
     description: string;
     responsible: string;
