@@ -8,7 +8,7 @@ import useTicketDelete from "../../hooks/useTicketDelete";
 type TicketBoxProps = { ticket: Ticket };
 
 export default function TicketBox({ ticket }: TicketBoxProps): React.JSX.Element {
-	const ticketId = ticket.id as Ticket['id'];
+	const ticketId = ticket.id;
 	const {deleteTicketById} = useTicketDelete(ticketId);
 	const navigate = useNavigate();
 
@@ -24,7 +24,7 @@ export default function TicketBox({ ticket }: TicketBoxProps): React.JSX.Element
 			<div className="card-details">
 				<p>{ticket.updatedAt && Formatter.dateFormatter(ticket.updatedAt)}</p>
 				{ticket.gitHubIssueNumber && <p># {ticket.gitHubIssueNumber}</p>}
-				<Button label="Törlés" onClick={deleteTicketById}/>
+				<Button label="Törlés" onClick={(e) => { e.stopPropagation(), deleteTicketById() }} />
 			</div>
 			
 		</div>

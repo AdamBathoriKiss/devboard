@@ -2,7 +2,7 @@ interface ButtonProps {
   label?: string;
   icon?: React.ReactNode;
   className?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 export default function Button({label, icon, className, onClick}: ButtonProps): React.JSX.Element {
