@@ -24,7 +24,7 @@ export default function TicketBox({ ticket }: TicketBoxProps): React.JSX.Element
 			<div className="card-details">
 				<p>{ticket.updatedAt && Formatter.dateFormatter(ticket.updatedAt)}</p>
 				{ticket.gitHubIssueNumber && <p># {ticket.gitHubIssueNumber}</p>}
-				<Button label="Törlés" onClick={(e) => { e.stopPropagation(), deleteTicketById() }} />
+				<Button label="Törlés" onClick={(e) => { e.stopPropagation(); deleteTicketById() }} />
 			</div>
 			
 		</div>
