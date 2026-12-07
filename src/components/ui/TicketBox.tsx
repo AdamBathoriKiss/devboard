@@ -2,10 +2,14 @@ import type React from "react";
 import { useNavigate } from "react-router";
 import type { Ticket } from "../../types/ticket";
 import { Formatter } from "../../handlers/dateFormatter";
+import Button from "../shared/Button";
+import useTicketDelete from "../../hooks/useTicketDelete";
 
 type TicketBoxProps = { ticket: Ticket };
 
 export default function TicketBox({ ticket }: TicketBoxProps): React.JSX.Element {
+	const ticketId = ticket.id as Ticket['id'];
+	const {deleteTicketById} = useTicketDelete(ticketId);
 	const navigate = useNavigate();
 
 	return (
@@ -20,7 +24,9 @@ export default function TicketBox({ ticket }: TicketBoxProps): React.JSX.Element
 			<div className="card-details">
 				<p>{ticket.updatedAt && Formatter.dateFormatter(ticket.updatedAt)}</p>
 				{ticket.gitHubIssueNumber && <p># {ticket.gitHubIssueNumber}</p>}
+				<Button label="Törlés" onClick={deleteTicketById}/>
 			</div>
+			
 		</div>
 	);
 }

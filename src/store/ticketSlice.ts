@@ -58,6 +58,23 @@ export const editTicket = createAsyncThunk("tickets/edit/:id", async (postData: 
 	return response;
 });
 
+export const deleteTicket = createAsyncThunk("tickets/delete/:id", async ({id}: Ticket): Promise<Ticket> => {
+	const response = await fetch(`${url}/api/tickets/${id}`, {
+		method: "DELETE",
+		headers: {
+			"Content-Type": "application/json",
+		},
+	}).then((res) => {
+		if (!res.ok) {
+			return res.json().then((body) => {
+				throw new Error(body.message);
+			});
+		}
+		return res.json();
+	});
+	return response;
+});
+
 const initialState: TicketState = {
 	ticketList: [],
 	searchParam: "",
@@ -97,6 +114,11 @@ export const ticketSlice = createSlice({
 		builder.addCase(editTicket.fulfilled, (state, action) => {
 			const currentTicket = state.ticketList.findIndex((item) => item.id === action.payload.id);
 			state.ticketList[currentTicket] = action.payload;
+			state.isLoading = false;
+		});
+		builder.addCase(deleteTicket.fulfilled, (state, action) => {
+			const index = state.ticketList.findIndex((item) => item.id === action.payload.id);
+			state.ticketList.splice(index,1);
 			state.isLoading = false;
 		});
 	},
